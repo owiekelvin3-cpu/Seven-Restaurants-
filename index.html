@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Seven | Benin City • ultra premium dining</title>
+  <!-- Font Awesome 6 (Pro风格免费) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Playfair + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0a0a;
+      color: #eae3d6;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo, .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* color palette */
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f1e6c3;
+      --charcoal: #1a1818;
+      --cream: #f9f1e4;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    /* smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* premium glassmorphism buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(4px);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0a0a;
+      border: none;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #c5a028;
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 20px 30px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #0b0a0a;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    /* header ultra */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #f9f1e4, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .logo span {
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #b5a47e;
+      letter-spacing: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #f0e9dc;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: 0.4s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .cart-icon {
+      background: rgba(212, 175, 55, 0.12);
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+    .cart-icon:hover {
+      background: var(--gold);
+      color: #0b0a0a;
+      border-color: var(--gold);
+    }
+
+    /* card premium */
+    .food-card {
+      background: rgba(26, 24, 24, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 36px;
+      padding: 1.8rem 1.5rem;
+      transition: all 0.4s ease-out;
+      box-shadow: 0 20px 30px -15px black;
+      display: flex;
+      flex-direction: column;
+    }
+    .food-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 40px 60px -10px rgba(212, 175, 55, 0.3);
+    }
+    .card-img {
+      width: 100%;
+      height: 210px;
+      border-radius: 28px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      transition: 0.4s;
+    }
+    .food-card:hover .card-img {
+      transform: scale(0.98);
+    }
+    .rating {
+      color: var(--gold);
+      font-weight: 500;
+      margin: 0.5rem 0;
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0.5rem 0;
+    }
+    .add-btn {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      padding: 0.9rem;
+      border-radius: 60px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .add-btn:hover {
+      background: var(--gold);
+      color: #0b0a0a;
+      box-shadow: 0 0 25px var(--gold);
+    }
+
+    /* filter tabs premium */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 3rem 0 2rem;
+    }
+    .filter-btn {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(212,175,55,0.3);
+      color: #ccc;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #0b0a0a;
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--gold);
+    }
+
+    /* reservation grid luxury */
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 2.5rem;
+      background: rgba(26, 24, 24, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 60px;
+      padding: 3rem;
+    }
+    .form-field {
+      margin-bottom: 1.8rem;
+    }
+    .form-field label {
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+      display: block;
+      letter-spacing: 1px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 1.2rem 1.8rem;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 40px;
+      font-size: 1rem;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(212,175,55,0.2);
+    }
+    .seating-cards {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .seating-option {
+      flex: 1;
+      background: rgba(0,0,0,0.5);
+      border: 2px solid rgba(212,175,55,0.2);
+      border-radius: 32px;
+      padding: 1.8rem 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .seating-option.selected {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.1);
+      box-shadow: 0 0 30px rgba(212,175,55,0.3);
+    }
+    .seating-option h4 {
+      color: var(--gold);
+    }
+
+    /* footer elegant */
+    footer {
+      background: #0f0e0e;
+      border-top: 1px solid rgba(212,175,55,0.2);
+      padding: 4rem 2rem 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .footer-grid h4 {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+    .footer-grid ul li {
+      margin-bottom: 0.8rem;
+      list-style: none;
+      color: #b5a47e;
+    }
+    .newsletter input {
+      background: #1e1c1c;
+      border: 1px solid #3a3a3a;
+      padding: 1rem;
+      border-radius: 60px;
+      width: 100%;
+      color: white;
+    }
+    .newsletter button {
+      margin-top: 1rem;
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 1rem;
+      border-radius: 60px;
+      width: 100%;
+      font-weight: 600;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .newsletter button:hover {
+      background: var(--gold);
+      color: black;
+    }
+
+    /* modal ultra */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: 0.3s;
+    }
+    .modal.show {
+      display: flex;
+      animation: modalFadeIn 0.4s;
+    }
+    @keyframes modalFadeIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .modal-content {
+      background: #1f1d1d;
+      border: 1px solid var(--gold);
+      border-radius: 48px;
+      padding: 2.5rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 40px 70px rgba(212,175,55,0.25);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #3a2e1e;
+      padding: 1rem 0;
+      color: #eae3d6;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .header-container {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      .reservation-grid {
+        grid-template-columns: 1fr;
+      }
+      .seating-cards {
+        flex-direction: column;
+      }
+      .container {
+        padding: 1rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .logo h1 {
+        font-size: 1.8rem;
+      }
+      .filter-btn {
+        padding: 0.6rem 1.5rem;
+      }
+    }
+
+    /* animations on scroll */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* image placeholders all use unsplash high-res */
+    /* additional premium touches */
+    .section-title {
+      font-size: 3rem;
+      background: linear-gradient(145deg, #fff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+    .subhead {
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .guest-card {
+      background: rgba(26,24,24,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 32px;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>SEVEN</h1>
+      <span>BENIN • FINE DINING</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#reservations">Reservations</a>
+      <div class="cart-icon" id="cartToggle"><i class="fas fa-shopping-bag"></i> <span id="cartCount">0</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME section (1b.png luxury) -->
+  <section id="home" class="container">
+    <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; margin: 3rem 0;">
+      <div style="flex: 1 1 350px;">
+        <p class="subhead">edition • benin</p>
+        <h2 class="section-title" style="font-size: 4rem; line-height: 1.1;">The art of <br>Nigerian cuisine</h2>
+        <p style="font-size: 1.8rem; font-weight: 300; color: var(--gold);">₦5,000 – ₦15,000</p>
+        <div style="display: flex; gap: 1.5rem; margin: 2.5rem 0; flex-wrap: wrap;">
+          <button class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Order Now</button>
+          <button class="btn btn-outline"><i class="fas fa-crown"></i> VIP table</button>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format" alt="restaurant interior" style="border-radius: 50px; box-shadow: var(--shadow); width: 100%; height: auto; border: 2px solid rgba(212,175,55,0.3);">
+      </div>
+    </div>
+
+    <!-- signature dishes grid -->
+    <h3 class="section-title" style="font-size: 2.5rem;">Signature dishes</h3>
+    <div class="signature-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin: 3rem 0;" id="signatureGrid"></div>
+
+    <!-- luxury experience -->
+    <div style="background: linear-gradient(145deg, #1f1b16, #0f0e0c); border-radius: 70px; padding: 4rem; margin: 5rem 0; border: 1px solid rgba(212,175,55,0.2); display: flex; flex-wrap: wrap; gap: 3rem;">
+      <div style="flex: 1.2;">
+        <h3 style="font-size: 3rem; color: var(--gold);">Experience <br>Luxury</h3>
+        <p style="font-size: 1.3rem; color: #cfc5b8;">Intimate spaces for special occasions</p>
+        <ul style="margin: 2rem 0; list-style: none;">
+          <li><i class="fas fa-check-circle" style="color: var(--gold);"></i> Private booth seating</li>
+          <li><i class="fas fa-check-circle" style="color: var(--gold);"></i> Dedicated server</li>
+          <li><i class="fas fa-check-circle" style="color: var(--gold);"></i> Custom menu options</li>
+          <li><i class="fas fa-check-circle" style="color: var(--gold);"></i> Minimum spend ₦50,000</li>
+        </ul>
+        <button class="btn btn-primary" onclick="location.href='#reservations'">Reserve Now</button>
+        <p style="margin-top: 2rem;"><i class="fas fa-star" style="color: var(--gold);"></i> Join now and enjoy a personalized experience!</p>
+      </div>
+      <div style="flex: 0.8;">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="private dining" style="border-radius: 40px; border: 2px solid var(--gold); width: 100%;">
+      </div>
+    </div>
+
+    <!-- guest reviews -->
+    <h3 class="section-title" style="font-size: 2rem;">Guest Experiences <span style="font-family: Inter; font-weight: 300; margin-left: 20px;">4.8 ★★★★★ (120+ reviews)</span></h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 2rem; margin: 3rem 0;">
+      <div class="guest-card">
+        <p>"The Banga & Starch is absolutely divine! The ambiance is perfect for special occasions."</p>
+        <h4 style="color: var(--gold); margin-top: 1rem;">— Chiona Okafor</h4>
+        <span style="color: #777;">verified guest</span>
+      </div>
+      <div class="guest-card">
+        <p>"Exceptional service and authentic Nigerian cuisine. The VIP section is worth every naira."</p>
+        <h4 style="color: var(--gold); margin-top: 1rem;">— Emeka Adekunle</h4>
+        <span style="color: #777;">verified guest</span>
+      </div>
+      <div class="guest-card">
+        <p>"Beautiful restaurant with amazing food. The Nkwobi is a must-try. Highly recommended."</p>
+        <h4 style="color: var(--gold); margin-top: 1rem;">— Blessing Igbinovia</h4>
+        <span style="color: #777;">verified guest</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU section (2b.png) -->
+  <section id="menu" class="container" style="background: #0d0c0a; border-radius: 100px 100px 0 0; padding-top: 4rem;">
+    <h2 class="section-title">Our Menu</h2>
+    <p class="subhead">Authentic Nigerian cuisine crafted with excellence</p>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="appetizer">Appetizers</button>
+      <button class="filter-btn" data-filter="main">Mains</button>
+      <button class="filter-btn" data-filter="side">Sides</button>
+    </div>
+    <div class="menu-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;" id="menuGrid"></div>
+    <div style="text-align: center; margin: 5rem 0;">
+      <button class="btn btn-primary" id="viewCartBtn"><i class="fas fa-shopping-cart"></i> View Cart & Checkout</button>
+    </div>
+    <!-- ready banner -->
+    <div style="background: linear-gradient(145deg, #2a241c, #1f1a14); border-radius: 100px; padding: 4rem 2rem; text-align: center; border: 1px solid rgba(212,175,55,0.2);">
+      <h3 style="font-size: 3rem; color: var(--gold);">Ready to Experience Fine Dining?</h3>
+      <p class="subhead" style="font-size: 1.2rem;">Reserve your table today and enjoy an unforgettable culinary journey</p>
+    </div>
+  </section>
+
+  <!-- RESERVATION section (3d.png) -->
+  <section id="reservations" class="container">
+    <h2 class="section-title">Reservations</h2>
+    <p class="subhead">Book your table for an unforgettable dining experience</p>
+    <div class="reservation-grid">
+      <div>
+        <div class="form-field">
+          <label>Name *</label>
+          <input type="text" placeholder="Your full name" id="resName">
+        </div>
+        <div class="form-field">
+          <label>Email *</label>
+          <input type="email" placeholder="your@email.com" id="resEmail">
+        </div>
+        <div class="form-field">
+          <label>Phone *</label>
+          <input type="tel" placeholder="08012345678" id="resPhone">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-field">
+            <label>Guests *</label>
+            <select id="resGuests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select>
+          </div>
+          <div class="form-field">
+            <label>Date *</label>
+            <input type="date" id="resDate">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Time *</label>
+          <select id="resTime"><option>Select time</option><option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option></select>
+        </div>
+        <div class="form-field">
+          <label>Special Requests</label>
+          <textarea rows="3" placeholder="Any dietary restrictions?" id="resRequest" maxlength="500"></textarea>
+          <div class="char-count" style="text-align: right;"><span id="charCount">0</span>/500 characters</div>
+        </div>
+        <button class="btn btn-primary" id="confirmReservation" style="width:100%;"><i class="fas fa-check-circle"></i> Confirm Reservation</button>
+      </div>
+      <div>
+        <p style="font-size: 1.3rem; color: var(--gold); margin-bottom: 1.5rem;">Seating Type *</p>
+        <div class="seating-cards">
+          <div class="seating-option selected" data-seat="vip" id="vipSeat">
+            <h4>VIP Seating</h4>
+            <small>Comfortable dining area with excellent ambiance</small>
+          </div>
+          <div class="seating-option" data-seat="regular" id="regularSeat">
+            <h4>Regular Seating</h4>
+            <small>Private booth, dedicated service. Min. spend N50,000</small>
+          </div>
+        </div>
+        <div style="background: rgba(0,0,0,0.5); border-radius: 40px; padding: 2rem; margin-top: 2rem; border: 1px solid rgba(212,175,55,0.2);">
+          <p><i class="fas fa-map-pin" style="color:var(--gold);"></i> 36a 1st Ugbor Road, Oka, Benin City 300102</p>
+          <p><i class="fas fa-phone-alt" style="color:var(--gold);"></i> 0905 137 0407</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a href="#menu" style="color:#b5a47e;">Menu</a></li>
+        <li><a href="#reservations" style="color:#b5a47e;">Reservations</a></li>
+        <li>Fine Dining Excellence</li>
+        <li>36a 1st Ugbor Road, Oka</li>
+      </ul>
+    </div>
+    <div>
+      <h4>OPENING HOURS</h4>
+      <ul><li>Sunday - Open 10PM</li><li>Monday - Open 10PM</li><li>Tuesday - Open 10PM</li><li>Wednesday - Open 10PM</li><li>Friday - Open 10PM</li><li>Saturday - Open 10PM</li></ul>
+    </div>
+    <div class="newsletter">
+      <h4>STAY UPDATED</h4>
+      <input type="email" placeholder="Your email" id="subscribeEmail">
+      <button id="subscribeBtn">Subscribe</button>
+      <div style="margin-top: 2rem; font-size: 2.5rem; color: var(--gold);">
+        <i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i>
+      </div>
+    </div>
+  </div>
+  <div class="copyright" style="text-align: center; border-top: 1px solid #333; margin-top: 3rem; padding-top: 2rem; color: #b5a47e;">
+    © 2025 Seven Restaurant Benin. All rights reserved. VISA
+  </div>
+</footer>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModal" style="float:right; font-size:2.5rem; cursor:pointer; color: var(--gold);">&times;</span>
+    <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">Your selections</h3>
+    <div id="cartItemsList"></div>
+    <div style="font-weight: bold; font-size: 1.5rem; margin: 1.5rem 0;" id="cartTotal"></div>
+    <button class="btn btn-primary" style="width:100%;" id="checkoutBtn">Proceed to checkout</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- LUXURY MENU DATA (same but premium images) -----
+    const menuData = [
+      { id: 1, name: 'Banga & Starch', price: 7500, rating: 4.9, category: 'main', img: 'https://images.unsplash.com/photo-1626200419369-6f5c17c6e92a?w=600', desc: 'Traditional palm nut soup with fresh catfish' },
+      { id: 2, name: 'Nkwobi', price: 3500, rating: 4.8, category: 'appetizer', img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600', desc: 'Spicy cow foot in rich palm oil' },
+      { id: 3, name: 'Seafood Okro', price: 5500, rating: 4.7, category: 'main', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600', desc: 'Fresh okra with prawns, crab, fish' },
+      { id: 4, name: 'Loaded Fries', price: 4500, rating: 4.6, category: 'side', img: 'https://images.unsplash.com/photo-1585109649138-45c85e6e046d?w=600', desc: 'Crispy fries, cheese, chicken, peppers' },
+      { id: 5, name: 'Pepper Soup', price: 5500, rating: 4.7, category: 'appetizer', img: 'https://images.unsplash.com/photo-1603105037880-4cd0a5b7e9c5?w=600', desc: 'Spicy assorted meat pepper soup' },
+      { id: 6, name: 'Party Jollof', price: 4500, rating: 4.9, category: 'main', img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600', desc: 'Smoky jollof with plantain, chicken' },
+      { id: 7, name: 'Eguisi Soup', price: 6000, rating: 4.8, category: 'main', img: 'https://images.unsplash.com/photo-1604908176997-1253b70f3f03?w=600', desc: 'Melon seed soup with assorted meat' },
+      { id: 8, name: 'Suya Platter', price: 6000, rating: 5.0, category: 'appetizer', img: 'https://images.unsplash.com/photo-1615361200141-f45040a367be?w=600', desc: 'Grilled spicy beef skewers' }
+    ];
+
+    let cart = [];
+    const cartCount = document.getElementById('cartCount');
+    const modal = document.getElementById('cartModal');
+    const cartItemsDiv = document.getElementById('cartItemsList');
+    const cartTotalSpan = document.getElementById('cartTotal');
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+      const filtered = filter === 'all' ? menuData : menuData.filter(i => i.category === filter);
+      grid.innerHTML = filtered.map(item => `
+        <div class="food-card" data-id="${item.id}">
+          <div class="card-img" style="background-image: url('${item.img}');"></div>
+          <div style="font-size: 1.4rem; font-weight:600;">${item.name}</div>
+          <div class="rating">★★★★★ ${item.rating}</div>
+          <div style="color:#b5a47e;">${item.desc.substring(0,30)}...</div>
+          <div class="price">₦${item.price.toLocaleString()}</div>
+          <button class="add-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      `).join('');
+    }
+    renderMenu();
+
+    // signature grid home
+    const sigGrid = document.getElementById('signatureGrid');
+    if (sigGrid) {
+      sigGrid.innerHTML = menuData.slice(0,4).map(item => `
+        <div class="food-card">
+          <div class="card-img" style="background-image: url('${item.img}');"></div>
+          <strong style="font-size:1.5rem;">${item.name}</strong>
+          <div class="rating">★★★★★ ${item.rating}</div>
+          <div class="price">₦${item.price}</div>
+          <button class="add-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">Add to Cart</button>
+        </div>
+      `).join('');
+    }
+
+    // filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    // add to cart with ultra animation
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('add-btn') || e.target.closest('.add-btn')) {
+        const btn = e.target.closest('.add-btn');
+        const id = +btn.dataset.id;
+        const name = btn.dataset.name;
+        const price = +btn.dataset.price;
+        const existing = cart.find(i => i.id === id);
+        if (existing) existing.quantity++;
+        else cart.push({ id, name, price, quantity: 1 });
+        updateCartUI();
+
+        // premium bounce
+        cartCount.style.transform = 'scale(1.6)';
+        cartCount.style.transition = '0.2s';
+        setTimeout(() => cartCount.style.transform = 'scale(1)', 200);
+      }
+    });
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((a,i) => a + i.quantity, 0);
+      cartCount.innerText = totalQty;
+      if (cartItemsDiv) {
+        if (cart.length === 0) cartItemsDiv.innerHTML = '<p style="color:#b5a47e;">Your cart is empty</p>';
+        else {
+          cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item">
+              <span>${item.name} x${item.quantity}</span>
+              <span>₦${(item.price * item.quantity).toLocaleString()} <i class="fas fa-trash" style="color:var(--gold); margin-left:15px; cursor:pointer;" data-id="${item.id}"></i></span>
+            </div>
+          `).join('');
+        }
+        const total = cart.reduce((sum,i) => sum + i.price * i.quantity, 0);
+        cartTotalSpan.innerText = `₦${total.toLocaleString()}`;
+      }
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('fa-trash')) {
+        const id = +e.target.dataset.id;
+        cart = cart.filter(i => i.id !== id);
+        updateCartUI();
+      }
+    });
+
+    document.getElementById('cartToggle').addEventListener('click', () => {
+      modal.classList.add('show');
+      updateCartUI();
+    });
+    document.getElementById('viewCartBtn').addEventListener('click', () => {
+      modal.classList.add('show');
+      updateCartUI();
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('show'));
+    window.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+
+    // seating
+    document.getElementById('vipSeat').addEventListener('click', function() {
+      document.querySelectorAll('.seating-option').forEach(s => s.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+    document.getElementById('regularSeat').addEventListener('click', function() {
+      document.querySelectorAll('.seating-option').forEach(s => s.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+
+    // char count
+    const req = document.getElementById('resRequest');
+    const charSpan = document.getElementById('charCount');
+    req.addEventListener('input', () => charSpan.innerText = req.value.length);
+
+    // confirm reservation
+    document.getElementById('confirmReservation').addEventListener('click', () => {
+      const name = document.getElementById('resName').value.trim();
+      if (!name) { alert('Please fill required fields'); return; }
+      alert(`Reservation confirmed, ${name}. A confirmation will be sent.`);
+    });
+
+    // subscribe
+    document.getElementById('subscribeBtn').addEventListener('click', () => {
+      const email = document.getElementById('subscribeEmail').value;
+      if (email.includes('@')) alert('Subscribed to exclusive offers');
+      else alert('Valid email required');
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) alert('Cart empty');
+      else { alert('Thank you for your order. Your food will be prepared.'); cart = []; updateCartUI(); modal.classList.remove('show'); }
+    });
+
+    updateCartUI();
+
+    // fade-up scroll (simple)
+    const faders = document.querySelectorAll('.food-card, .guest-card, .reservation-grid');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('appear');
+        }
+      });
+    }, { threshold: 0.2 });
+    faders.forEach(el => { el.classList.add('fade-up'); observer.observe(el); });
+  })();
+</script>
+</body>
+</html>
